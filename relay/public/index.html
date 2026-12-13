@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070e20">
+<meta name="description" content="Diagnostica tu Android: rendimiento, hardware, batería, evolución e informes PDF. Compara resultados privados o datos públicos de la comunidad.">
+<title>TecnoRed 1.0 Beta · Diagnóstico integral Android</title>
+<link rel="icon" href="/media/mark.svg"><link rel="preload" href="/media/Manrope_700Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/style.css"><script src="/community.js" type="module"></script><script src="/feedback.mjs" type="module"></script><link rel="stylesheet" href="/mirror.css"><script src="/mirror.mjs" type="module"></script></head>
+<body data-pack="25" data-web-pack="29"><aside class="wrap tr29-note" role="region" aria-label="Estado del servidor alternativo"><strong>TecnoRed · acceso completo de respaldo</strong><p id="tr29State" role="status">Comprobando disponibilidad de la comunidad…</p><p>Descarga y diagnóstico local disponibles aunque la comunidad no responda. Las consultas y los envíos de esta web pasan por Render antes de llegar a Cloudflare D1. No envíes información sensible. Los perfiles del navegador pueden ser distintos de los de la web principal; no repitas aportaciones.</p><label><input id="tr29Consent" type="checkbox" disabled> Entiendo el uso del proveedor alternativo y deseo habilitar las operaciones que envían datos en esta pestaña.</label><div class="row"><button id="tr29Check" type="button" class="btn ghost">Comprobar conexión</button><a class="btn ghost" href="https://pastranaalex-glitch.github.io/tecnored-respaldo/">Descarga independiente (GitHub)</a><a class="inline" href="https://tecnored-piloto.pastranaalex.workers.dev/">Web principal</a></div></aside>
+<noscript><p class="wrap">Activa JavaScript para consultar las estadísticas, abrir tus informes y comprobar la descarga.</p></noscript>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="glass" x2="1" y2="1"><stop stop-color="#081b3d"/><stop offset=".52" stop-color="#113d76"/><stop offset=".90" stop-color="#5a47ae"/><stop offset="1" stop-color="#846de0"/></linearGradient>
+<linearGradient id="glaze" x2=".8" y2="1"><stop stop-color="#89fff2"/><stop offset=".65" stop-color="#50acff"/><stop offset="1" stop-color="#b998ff"/></linearGradient>
+<linearGradient id="reflect" x2=".2" y2=".9"><stop stop-color="#92e2fc" stop-opacity=".48"/><stop offset="1" stop-color="#77cdfc" stop-opacity="0"/></linearGradient>
+<g id="glassMobile" stroke-width="1.7" stroke="url(#glaze)">
+<rect x="4" y="1" width="56" height="103" rx="11" fill="#192749"/>
+<rect width="56" height="103" rx="11" fill="#070e22"/>
+<rect x="4" y="4" width="48" height="95" rx="8" fill="url(#glass)" stroke="none"/>
+<path d="M4 54V13Q4 4 12 4H44Q52 4 52 13V25Z" fill="url(#reflect)" stroke="none"/>
+<path d="M11 53H21L25 39L31 64L35 48L38 53H45" stroke="#adfff7" stroke-width="3"/>
+<path d="M21 94H35" stroke="#c7e9ff"/><circle cx="28" cy="10" r="2" fill="#0a1125" stroke="none"/>
+</g></defs>
+<symbol id="rotate" viewBox="0 0 24 24"><path d="M7 5C3 6 1 8 1 11s5 6 11 6h3m-3-3 3 3-3 3M17 5c4 1 6 3 6 6 0 2-1 3-3 4"/><path d="M10 5h4v6h-4z"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+<symbol id="pulse" viewBox="0 0 44 38"><path d="M2 20h9L18 4l9 30 6-20 4 6h5" stroke-width="4.3"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18.5h2"/></symbol>
+<symbol id="tests" viewBox="0 0 24 24"><path d="M2 12h5l3-9 5 18 3-9h4"/></symbol>
+<symbol id="stats" viewBox="0 0 24 24"><path d="M4 20v-6m8 6V4m8 16V9" stroke-width="3.3"/></symbol>
+<symbol id="vs" viewBox="0 0 24 24"><path d="M3 7h17m-4-4 4 4-4 4m5 6H4m4-4-4 4 4 4"/></symbol>
+<symbol id="connect" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 00-2 2v3m13-5h3a2 2 0 012 2v3M3 16v3a2 2 0 002 2h3m8 0h3a2 2 0 002-2v-3M2 12h20M9 8V7h6v1m0 8v1H9v-1"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 15v4a1 1 0 001 1h14a1 1 0 001-1v-4"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1111 3a8 8 0 0010 10Z"/></symbol>
+<symbol id="reload" viewBox="0 0 24 24"><path d="M20 5v6h-6m6-1a8.5 8.5 0 10-1 7"/></symbol>
+<symbol id="searchIcon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 2l8.5 4v5c0 6-5.5 9.5-8.5 11-3-1.5-8.5-5-8.5-11V6Z"/><path d="M8.5 12l2.5 2.5 5-5"/></symbol>
+</svg>
+<a href="#main" class="skip">Saltar al contenido</a>
+<header><div class="wrap head">
+<a class="logo" href="#inicio" aria-label="TecnoRed, inicio"><svg aria-hidden="true"><use href="#pulse"/></svg><span>Tecno<b>Red</b></span></a>
+<nav aria-label="Principal"><a href="#inicio">Inicio</a><a href="#comunidad">Comunidad</a><a href="#compare">Comparador</a><a href="#real">Mis informes</a></nav>
+<div class="tools"><button id="motion" class="icon" aria-label="Pausar efectos" aria-pressed="true" title="Pausar efectos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2ZM20 2v4m-2-2h4M5 17v4m-2-2h4"/></svg></button><button id="theme" class="icon" aria-label="Cambiar tema"><svg><use href="#sun"/></svg></button>
+<a class="btn small solid" href="#guia"><svg><use href="#down"/></svg><span id="installLabel">App Android</span></a></div>
+</div></header>
+<main id="main" tabindex="-1">
+<noscript>Activa JavaScript para consultar las estadísticas o abrir informes.</noscript>
+<section id="inicio" class="stage">
+<canvas id="aurora" aria-hidden="true"></canvas>
+<div class="wrap hero">
+<div class="copy">
+<div class="eyebrow"><span class="dot"></span> Diagnóstico para Android</div>
+<h1>¿Cómo rinde<br><em>tu móvil?</em></h1>
+<p>Conoce el estado de tu móvil: rendimiento, batería, hardware y evolución. Compara tus pruebas en privado o con la comunidad.</p>
+<div class="row"><a href="#guia" class="btn solid" id="startHere"><svg><use href="#phone"/></svg>Instalar la app</a><a href="#real" class="btn ghost"><svg><use href="#connect"/></svg>Abrir informe</a></div>
+<div class="promise"><svg><use href="#shield"/></svg>Gratis <span>·</span> Sin cuenta <span>·</span> Tú eliges qué compartir</div><div class="tr27-quick"><a href="#difusion">Compartir TecnoRed</a><a href="#mensajes">Enviar sugerencia o error</a></div>
+</div>
+<div class="scene">
+<div class="orbit" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="platform" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="fly">
+<button type="button" class="spinPhone" id="spinPhone" aria-label="Girar el móvil 3D para ver la parte trasera" aria-describedby="gesture">
+<span class="chassis" aria-hidden="true">
+<span class="metal"></span><span class="metal"></span><span class="metal"></span><span class="metal"></span><span class="metal"></span>
+<span class="metal"></span><span class="metal"></span><span class="metal"></span><span class="metal"></span>
+<span class="edgeSide"></span><span class="edgeSide leftSide"></span>
+<img class="screen rear" src="/media/rear.webp" width="400" height="800" draggable="false" alt="">
+<img class="screen front" src="/media/front.webp" width="400" height="800" draggable="false" alt="" fetchpriority="high">
+<span class="lens"></span>
+</span></button></div>
+<div class="float cpu" aria-hidden="true"><img src="/media/chip.webp" alt="">Procesador</div>
+<div class="float power" aria-hidden="true"><img src="/media/cell.webp" alt="">Batería</div>
+<div class="float graphics" aria-hidden="true"><img src="/media/layers.webp" alt="">Gráficos</div>
+<div id="gesture"><svg aria-hidden="true"><use href="#rotate"/></svg>Toca o arrastra para girar</div>
+</div></div></section>
+<section class="wrap firstSteps" id="primeros" aria-label="Primeros pasos">
+<div class="quickTitle"><h2>Empieza en tres pasos</h2><a href="#comunidad" class="inline">Ver comunidad <svg><use href="#arrow"/></svg></a></div>
+<div class="journey" aria-label="Cómo usar TecnoRed">
+<a class="journey-card" href="#guia"><img src="/media/bolt.webp" alt="" width="80" height="80"><span class="journey-copy"><small>01 · ANDROID</small><strong>Haz tu primera prueba</strong><span>La rápida dura unos 20–30 segundos.</span></span><svg><use href="#arrow"/></svg></a>
+<a class="journey-card" href="#real"><img src="/media/chip.webp" alt="" width="80" height="80"><span class="journey-copy"><small>02 · EN PRIVADO</small><strong>Trae tu informe</strong><span>Usa el código de la app o abre un archivo.</span></span><svg><use href="#arrow"/></svg></a>
+<a class="journey-card" href="#compare"><img src="/media/layers.webp" alt="" width="80" height="80"><span class="journey-copy"><small>03 · RESULTADOS</small><strong>Compara móviles</strong><span>Elige hasta cuatro informes o modelos.</span></span><svg><use href="#arrow"/></svg></a>
+</div>
+<div class="tr26-intro"><div class="eyebrow">Mucho más que un benchmark</div><h2>Todo lo que puedes descubrir</h2><p>Elige la prueba que necesitas. Los laboratorios y diagnósticos funcionan en la aplicación, incluso sin participar en la comunidad.</p></div>
+<div class="tr26-grid" aria-label="Herramientas de TecnoRed">
+<article class="tr26-feature tr26-tone0"><div class="tr26-art"><img src="/media/bolt.webp" alt="" width="64" height="64" loading="lazy" decoding="async"></div><div><small>01 · RENDIMIENTO</small><h3>Diagnóstico profundo</h3><p>Pruebas rápidas, avanzadas o completas de CPU, gráficos, memoria, almacenamiento y estabilidad.</p><a class="tr26-link" href="#guia">Ver cómo empezar <svg aria-hidden="true"><use href="#arrow"/></svg></a></div></article>
+<article class="tr26-feature tr26-tone1"><div class="tr26-art"><img src="/media/chip.webp" alt="" width="64" height="64" loading="lazy" decoding="async"></div><div><small>02 · HARDWARE</small><h3>16 pruebas guiadas</h3><p>Comprueba pantalla, tacto, cámaras, sonido, sensores y otros componentes.</p><a class="tr26-link" href="#labs">Explorar laboratorio <svg aria-hidden="true"><use href="#arrow"/></svg></a></div></article>
+<article class="tr26-feature tr26-tone2"><div class="tr26-art"><img src="/media/cell.webp" alt="" width="64" height="64" loading="lazy" decoding="async"></div><div><small>03 · ENERGÍA</small><h3>Laboratorio de batería</h3><p>Mide carga, descarga, temperatura y consumo; estimaciones solo con datos suficientes.</p><a class="tr26-link" href="#labs">Ver batería <svg aria-hidden="true"><use href="#arrow"/></svg></a></div></article>
+<article class="tr26-feature tr26-tone0"><div class="tr26-art"><img src="/media/phone.webp" alt="" width="64" height="64" loading="lazy" decoding="async"></div><div><small>04 · INTERPRETACIÓN</small><h3>Diagnóstico inteligente</h3><p>Detecta posibles anomalías a partir de pruebas compatibles y recibe recomendaciones explicadas.</p><a class="tr26-link" href="#labs">Ver diagnóstico <svg aria-hidden="true"><use href="#arrow"/></svg></a></div></article>
+<article class="tr26-feature tr26-tone1"><div class="tr26-art"><img src="/media/layers.webp" alt="" width="64" height="64" loading="lazy" decoding="async"></div><div><small>05 · COMPRAVENTA</small><h3>Informes técnicos PDF</h3><p>Guarda un informe local para compartir con quien tú elijas. No es una certificación oficial.</p><a class="tr26-link" href="#labs">Ver informe PDF <svg aria-hidden="true"><use href="#arrow"/></svg></a></div></article>
+<article class="tr26-feature tr26-tone2"><div class="tr26-art"><img src="/media/chip.webp" alt="" width="64" height="64" loading="lazy" decoding="async"></div><div><small>06 · EVOLUCIÓN</small><h3>Tu móvil con el tiempo</h3><p>Sigue las tendencias de rendimiento y batería durante un año, sin confundirlas con cambios de software.</p><a class="tr26-link" href="#labs">Ver seguimiento <svg aria-hidden="true"><use href="#arrow"/></svg></a></div></article>
+</div>
+<div class="tr26-community"><div><div class="eyebrow">Comunidad · Datos reales</div><h2>Crece con cada aportación</h2><p>Compara con tus propios informes desde el primer día. Las estadísticas públicas necesitan cinco perfiles compatibles por indicador y se actualizan diariamente.</p><div class="tr26-numbers"><div><strong id="homeProfiles">—</strong><small>Perfiles publicados (mínimo)</small></div><div><strong id="homePublished">—</strong><small>Modelos con ficha</small></div></div><p id="homeStatus" role="status" class="tr26-status">Consultando comunidad…</p><a class="btn ghost" href="#comunidad">Explorar comunidad <svg aria-hidden="true"><use href="#arrow"/></svg></a></div><div class="tr26-privacy"><svg aria-hidden="true"><use href="#shield"/></svg><h3>Tu móvil, tus datos</h3><p>Sin cuenta obligatoria. Tú eliges si compartes. Los laboratorios y el historial detallado permanecen en el móvil.</p><a class="tr26-link" href="#privacidad">Privacidad y contacto <svg aria-hidden="true"><use href="#arrow"/></svg></a></div></div>
+<div class="tr26-download"><div><div class="eyebrow">TecnoRed · 1.0 Beta</div><h2>Empieza a conocer tu Android</h2><p id="homeDownload" role="status">Comprobando disponibilidad de la aplicación…</p></div><a class="btn solid" href="#guia"><svg aria-hidden="true"><use href="#down"/></svg>Instalar la app</a></div>
+<section id="difusion" class="tr27-panel" aria-labelledby="trShareHeading"><div><div class="eyebrow">Comunidad · Difusión</div><h2 id="trShareHeading">Comparte TecnoRed</h2><p>Ayuda a que más personas conozcan su móvil. Comparte únicamente la dirección pública, nunca tus informes privados.</p><div class="tr27-actions"><a class="btn ghost" href="https://wa.me/?text=Descubre%20TecnoRed%3A%20diagn%C3%B3stico%20gratuito%20para%20Android.%20https%3A%2F%2Fpastranaalex-glitch.github.io%2Ftecnored-respaldo%2F" target="_blank" rel="noopener noreferrer">WhatsApp</a><a class="btn ghost" href="https://t.me/share/url?url=https%3A%2F%2Fpastranaalex-glitch.github.io%2Ftecnored-respaldo%2F&amp;text=Descubre%20TecnoRed%3A%20diagn%C3%B3stico%20gratuito%20para%20Android." target="_blank" rel="noopener noreferrer">Telegram</a><a class="btn ghost" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fpastranaalex-glitch.github.io%2Ftecnored-respaldo%2F" target="_blank" rel="noopener noreferrer">Facebook</a><button type="button" class="btn ghost" id="trShareCopy">Copiar enlace</button><button type="button" class="btn solid" id="trShareNative" hidden>Compartir</button></div><label for="trShareUrl">Enlace público</label><input id="trShareUrl" type="url" readonly value="https://pastranaalex-glitch.github.io/tecnored-respaldo/"><p id="trShareStatus" role="status"></p></div><div class="tr27-qr"><a class="btn ghost" href="https://pastranaalex-glitch.github.io/tecnored-respaldo/">Abrir acceso de descarga independiente</a></div></section>
+<section id="mensajes" class="tr27-panel tr27-message" aria-labelledby="trFeedbackHeading"><div><div class="eyebrow">Escuchamos a la comunidad</div><h2 id="trFeedbackHeading">Ayúdanos a mejorar</h2><p>¿Has encontrado un error? ¿Tienes una sugerencia? Tu mensaje llegará al administrador de TecnoRed y no se publicará.</p><p>No incluyas contraseñas, recibos, códigos privados, IMEI ni información sensible. Si quieres una respuesta, añade tu correo (opcional).</p><a href="#privacidad">Contacto y privacidad</a></div><form id="trFeedback"><label for="trCategory">Motivo</label><select id="trCategory" required><option value="suggestion">Sugerencia</option><option value="app">Error en la aplicación</option><option value="web">Error en la web</option><option value="compatibility">Compatibilidad</option><option value="question">Consulta</option><option value="praise">Felicitación</option></select><label for="trAlias">Alias (opcional)</label><input id="trAlias" maxlength="60" autocomplete="off"><label for="trEmail">Correo para recibir respuesta (opcional)</label><input id="trEmail" type="email" maxlength="180" autocomplete="email"><label for="trMessage">Mensaje (10–2.000 caracteres)</label><textarea id="trMessage" minlength="10" maxlength="2000" rows="5" required placeholder="Modelo de móvil, versión y pasos si hay un error…"></textarea><label class="tr27-consent"><input id="trConsent" type="checkbox" required> Acepto que TecnoRed trate estos datos para gestionar mi mensaje hasta la limpieza diaria tras 90 días. Puedo contactar con el responsable para retirar mi consentimiento.</label><button id="trFeedbackSend" class="btn solid" type="submit" disabled>Enviar mensaje privado</button><p id="trFeedbackStatus" role="status" aria-live="polite"></p></form></section>
+</section>
+<section class="wrap sub" id="comunidad" tabindex="-1" hidden>
+<div id="catalogTitle"><div class="eyebrow">Comunidad</div><h2>Explora los modelos</h2>
+<p>Consulta resultados compartidos de forma voluntaria.</p></div>
+<div class="totals">
+<div class="metric"><span class="tile aqua"><svg><use href="#tests"/></svg></span><div><strong id="total">—</strong><small>Perfiles publicados (mínimo)</small></div></div>
+<div class="metric"><span class="tile lilac"><svg><use href="#phone"/></svg></span><div><strong id="models">—</strong><small>Marcas con ficha</small></div></div>
+<div class="metric"><span class="tile blue"><svg><use href="#stats"/></svg></span><div><strong id="published">—</strong><small>Modelos con ficha</small></div></div>
+<div class="sync"><div><strong>Últimos 90 días</strong><small id="status" role="status">Consultando…</small></div><button id="refresh" class="icon" aria-label="Actualizar estadísticas" title="Actualizar estadísticas"><svg><use href="#reload"/></svg></button></div>
+</div>
+<div class="heading"><h3 id="catalogHeading">Catálogo</h3><a class="inline" href="#metodo">Cómo se miden los resultados →</a></div>
+<div class="panel">
+<div id="catalogFilters" hidden><div class="filters"><label>Buscar dispositivo<span class="find"><svg><use href="#searchIcon"/></svg><input id="search" type="search" placeholder="Nombre, marca o código"></span></label>
+<label>Marca<select id="brand"><option value="">Todas las marcas</option></select></label>
+<label>Clasificar por<select id="rank"></select></label><label>Muestra mínima<select id="minimumSample"><option value="5">5 perfiles</option><option value="10">10 perfiles</option><option value="20">20 perfiles</option><option value="50">50 perfiles</option></select></label></div>
+<details class="catalog-actions"><summary>Datos disponibles y descarga</summary><p id="coverage" class="hint" role="status">Consultando cobertura…</p><button id="exportPublic" class="ghost" disabled>Descargar CSV público</button></details></div>
+<p id="state" class="hint" role="status"></p><div id="rows" tabindex="-1"></div><button id="more" hidden>Ver más modelos</button>
+</div>
+<div class="row space sampleNote"><p class="hint">Cada ficha necesita al menos cinco perfiles por modelo e indicador. Las cifras se redondean hacia abajo y cuentan perfiles, no teléfonos únicos. El catálogo se actualiza una vez al día.</p><a class="inline" href="#borrar">Consultar mi aportación →</a></div>
+<article id="detail" class="panel" hidden tabindex="-1"></article>
+</section>
+<section class="wrap sub" id="compare" hidden>
+<svg class="scenelet" aria-hidden="true" viewBox="0 0 330 155">
+<ellipse class="shadeLine" cx="165" cy="130" rx="141" ry="15"/><ellipse class="shadeLine" cx="165" cy="130" rx="116" ry="9"/>
+<g class="bob"><use href="#glassMobile" transform="translate(55 17) rotate(-10 29 60)"/></g>
+<g class="bob right"><use href="#glassMobile" transform="translate(276 17) scale(-1 1) rotate(-10 29 60)"/></g>
+<g class="dataLink"><path d="M135 62h60m-10-10 10 10-10 10M195 86h-60m10-10-10 10 10 10"/><circle cx="142" cy="62" r="3"/><circle cx="187" cy="86" r="3"/></g>
+</svg>
+<div class="eyebrow">Hasta cuatro móviles</div><h2>Comparador</h2>
+<p>Elige tus informes o modelos de la comunidad. Cada gráfico indica su unidad.</p>
+<div class="row space"><div class="row"><a class="btn solid" href="#real"><svg><use href="#connect"/></svg>Abrir informe</a><a class="btn ghost" href="#comunidad">Buscar modelos</a></div><button id="reset" class="plain">Limpiar selección</button></div>
+<div class="panel"><div id="slots"></div><div id="chartGroups" role="group" aria-label="Filtrar gráficos" hidden></div><div id="bars"></div></div>
+<details id="publicSharePanel" class="panel catalog-actions" hidden><summary>Compartir comparativa pública</summary><p class="hint">Comparte de dos a cuatro fichas públicas. Los informes privados nunca se incluyen en el enlace.</p><button id="shareComparison" class="ghost">Generar enlace</button><label id="shareLabel" hidden>Enlace a las fichas (medianas del corte disponible)<input id="shareUrl" readonly></label></details>
+<p id="shareState" class="hint" role="status"></p><p class="hint">n indica el mínimo de perfiles con mediciones que forman la mediana. Un guion indica que falta el dato. <a href="#metodo">Ver metodología</a></p>
+</section>
+<section class="wrap sub" id="real" hidden>
+<svg class="scenelet" aria-hidden="true" viewBox="0 0 330 155">
+<ellipse class="shadeLine" cx="73" cy="132" rx="55" ry="8"/><ellipse class="shadeLine" cx="235" cy="132" rx="82" ry="9"/>
+<g class="bob"><use href="#glassMobile" transform="translate(36 17) rotate(-8 29 60)"/></g>
+<g class="bob right" transform="translate(0 0)" stroke="url(#glaze)" stroke-width="1.75">
+<path d="M227 104L224 123H206L200 127H275L268 122H250L247 104" fill="#21355b"/>
+<rect x="163" y="28" rx="9" width="146" height="87" fill="#071126"/>
+<rect x="168" y="33" rx="6" width="136" height="76" stroke="none" fill="url(#glass)"/>
+<path d="M168 97V39Q168 33 175 33H288Z" fill="url(#reflect)" stroke="none"/>
+<path d="M236 48l19 8v14q0 13-19 23q-19-10-19-23V56Z" stroke="#83f7e3" stroke-width="2.8" fill="#1ddaea12"/>
+<path d="M229 69l5 5l10-11" stroke="#9affeb" stroke-width="3.2"/>
+</g>
+<g class="dataLink"><path d="M106 65h46m-6-5l6 5-6 5M154 81h-46m6-5l-6 5 6 5"/><circle cx="111" cy="65" r="3"/><circle cx="151" cy="81" r="3"/></g>
+</svg>
+<div class="eyebrow">Espacio privado</div><h2>Mis informes</h2>
+<p>Ábrelos aquí para comparar. Compartir con la comunidad es opcional.</p>
+<div class="twocol">
+<article class="panel byCode"><h3><svg><use href="#connect"/></svg>Con código</h3>
+<p>En la app ve a <b>Comunidad</b> y pulsa <b>Enviar a otro dispositivo o exportar</b>. Elige los datos y pulsa <b>Preparar código privado</b>. Confirma para ver el código.</p>
+<label>Código privado de un solo uso<input id="pairCode" type="text" autocapitalize="characters" spellcheck="false" maxlength="28" autocomplete="off" placeholder="XXXXX XXXXX XXXXX XXXXX"></label>
+<button id="pair" class="solid">Recibir informe</button><small>Válido cinco minutos para un solo receptor. Si falla la red, reintenta en esta pestaña.</small></article>
+<article class="panel byFile"><h3><svg><use href="#up"/></svg>Desde un archivo</h3>
+<p>Elige uno o varios informes de TecnoRed. Se quedan en esta pestaña hasta que la cierres, recargues o vacíes la sesión.</p>
+<label class="file"><input type="file" id="importFile" accept=".json,application/json" multiple><span class="btn ghost"><svg><use href="#up"/></svg>Elegir archivos</span></label>
+<small>JSON de TecnoRed 2 a 5 · Hasta 64 KiB por archivo.</small>
+<a class="inline" href="#guia">Conseguir la app →</a></article></div>
+<p id="receiveState" tabindex="-1" class="feedback" role="status"></p><button id="retryAck" hidden>Confirmar recepción de nuevo</button>
+<p id="importStatus" role="status" tabindex="-1"></p>
+<article id="review" tabindex="-1" class="panel" hidden>
+<div class="row space"><h3>Informe abierto</h3><button id="clearReal" class="plain">Vaciar sesión</button></div>
+<label>Selecciona el análisis<select id="shareReport"></select></label>
+<div id="reportMetrics" class="readings"></div>
+<p id="local"></p><a href="#compare" id="compareMine" class="btn solid"><svg><use href="#vs"/></svg>Comparar resultados</a>
+<details id="relay"><summary>Enviar a otro dispositivo</summary>
+<p>El informe se cifra aquí y no se publica. En otro móvil entra en Comunidad y pulsa Recibir de otro dispositivo. En el ordenador abre Mis informes.</p>
+<p id="privateName"></p><div id="privateFields"></div>
+<button id="newCode" class="solid">Crear código privado</button>
+<p id="transferState" class="feedback" role="status"></p>
+<div id="generated" hidden>
+<strong id="transferCode"></strong><small id="remaining"></small>
+<div class="row"><button id="delivery">Comprobar entrega</button><button id="cancelCode" class="danger">Cancelar código</button></div>
+<small>Solo quien tenga el código podrá abrirlo. Puedes cancelarlo hasta que el receptor lo reserve.</small>
+</div></details>
+<details id="publish"><summary>Compartir con TecnoRed</summary>
+<p id="closed" class="feedback" role="status" hidden>Las aportaciones están cerradas por ahora. Puedes seguir utilizando tus informes en privado.</p>
+<p id="fixed"></p><div id="fields"></div><div class="hint" id="selectionHelp" role="status"></div>
+<details><summary>Ver los datos exactos del envío</summary><pre id="preview"></pre></details>
+<div class="hint"><strong>Antes de compartir:</strong> el responsable identificado en <a href="#privacidad">Privacidad y contacto</a> utiliza los campos seleccionados, el perfil aleatorio y datos técnicos de la conexión para comparativas y control de abusos. Los informes se conservan hasta 90 días naturales UTC; puedes retirar tu aportación mediante el recibo o contactar con el responsable. No tienes que compartir para utilizar la app.</div>
+<p>La autorización se obtiene al confirmar el primer envío y se recuerda en este navegador. Las pruebas y comparaciones privadas son gratuitas.</p>
+<p id="enrollmentHint" role="status">Comprobando disponibilidad de altas…</p>
+<details><summary>Tengo un código de invitación (opcional)</summary><label>Código de invitación<input id="code" type="password" maxlength="128" autocomplete="off" placeholder="Código de invitación"></label></details>
+<button type="button" class="plain" id="forgetAuthorization">Olvidar autorización guardada</button>
+<label class="check"><input type="checkbox" id="consent">Quiero enviar los datos seleccionados y un perfil aleatorio de este navegador para limitar duplicados en las estadísticas públicas.</label>
+<button id="send" class="solid" disabled>Confirmar envío</button>
+</details><p id="result" role="status" tabindex="-1"></p></article>
+<div id="receiptPanel" hidden><div class="row space"><h3>Recibos de esta pestaña</h3><button class="plain" id="forgetReceipts">Olvidar recibos</button></div>
+<p class="hint">Puedes recargar la página. Descarga tus recibos antes de cerrar o vaciar la sesión.</p>
+<div id="receipts"></div></div>
+<details id="delete" class="panel"><summary>Comprobar o eliminar una aportación</summary>
+<p>El recibo privado de 48 caracteres está en la app o en la copia que guardaste al enviar el informe.</p>
+<label>Recibo privado<input type="password" id="receipt" autocomplete="off" maxlength="48"></label>
+<div class="row"><button id="check">Comprobar recibo</button><button id="remove" class="danger">Eliminar aportación</button></div><p id="removed" role="status"></p></details>
+</section>
+<section id="guia" class="wrap sub" hidden>
+<div class="scenelet guideArt" aria-hidden="true"><div class="orbit"><i></i><i></i></div><img class="bob" src="/media/bolt.webp" width="114" height="114" alt=""></div>
+<div class="eyebrow">Android 8 o posterior</div><h2>Instala TecnoRed</h2>
+<p>Abre esta página en tu móvil para descargar la app. Tus pruebas se guardan en el dispositivo.</p>
+<div class="row"><button class="btn solid" id="apk" type="button" hidden><svg><use href="#down"/></svg>Descargar APK</button><button type="button" id="retryDownload" hidden>Volver a comprobar</button><span id="available" role="status">Comprobando descarga…</span></div>
+<details class="panel" id="releaseInfo" hidden><summary>Firma y verificación de la descarga</summary>
+<p>El navegador comprueba el tamaño y la huella SHA-256 antes de guardar el archivo. Descarga la app desde la dirección oficial de TecnoRed.</p>
+<small>Archivo APK · SHA-256</small><code id="apkHash"></code>
+<small>Certificado de firma · SHA-256</small><code id="signHash"></code></details>
+<div class="guide">
+<article class="panel"><img src="/media/bolt.webp" width="80" height="80" alt=""><h3>1. Instala la app</h3><p>Abre la APK verificada en Android. Si autorizas la instalación desde tu navegador, puedes retirar ese permiso al terminar.</p></article>
+<article class="panel"><img src="/media/chip.webp" width="80" height="80" alt=""><h3>2. Haz una prueba</h3><p>Empieza con la rápida, de unos 20–30 segundos. Para más detalle elige la avanzada (2–3 min) o la completa (6–7 min).</p></article>
+<article class="panel"><img src="/media/layers.webp" width="80" height="80" alt=""><h3>3. Compara</h3><p>En Comunidad puedes comparar tu modelo o enviar un informe privado al ordenador. Publicar es opcional; la autorización se guarda tras el primer envío.</p></article>
+</div><div class="row nextActions"><a class="inline" href="#real">Ya tengo mi informe →</a><a class="inline" href="#compare">Abrir el comparador →</a></div>
+<details class="panel"><summary>Preguntas frecuentes · Beta</summary>
+<p><strong>¿Necesito registrarme?</strong> No. Si las altas están abiertas, se obtiene una autorización en el primer envío y se recuerda en el dispositivo o navegador. Cada informe requiere tu confirmación.</p>
+<p><strong>¿Por qué mi modelo no aparece?</strong> Se necesitan al menos cinco perfiles con mediciones compatibles por indicador. Las cifras se publican por lotes diarios, no en tiempo real.</p>
+<p><strong>¿Puedo probarlo sin publicar?</strong> Sí. Las pruebas, el historial y los laboratorios funcionan localmente. La transferencia privada y la comunidad necesitan Internet.</p>
+<p><strong>¿Cómo instalo o actualizo?</strong> Descarga la edición pública desde esta página. Android puede pedir autorización temporal para instalar desde el navegador. Revócala después; no desactives Play Protect. Si Android rechaza la firma, no desinstales ni fuerces la instalación.</p>
+<p><strong>¿Algo no funciona?</strong> Consulta <a href="#privacidad">el contacto del responsable</a>. Indica modelo, versión de Android, versión de TecnoRed y pasos para reproducir el fallo, sin adjuntar recibos ni datos personales.</p>
+<p><strong>¿Es un diagnóstico oficial?</strong> No. Las mediciones dependen del dispositivo y sus condiciones. Los resultados orientan, pero no certifican averías, autenticidad ni vida útil.</p>
+</details>
+<details class="panel" id="labs"><summary>Diagnóstico, batería y otras herramientas</summary>
+<p><strong>Diagnóstico inteligente.</strong> La app interpreta las pruebas y busca cambios a partir de tres informes previos compatibles. El diagnóstico se queda en el móvil.</p>
+<p><strong>Laboratorio de batería.</strong> Registra la carga o la descarga durante 30, 60 o 120 minutos. Solo ofrece estimaciones si hay datos suficientes. No calcula un porcentaje de salud.</p>
+<p><strong>Laboratorio de hardware.</strong> Comprueba la pantalla, el sonido y los sensores con 16 pruebas guiadas. La cámara y el micrófono solo se solicitan para las pruebas opcionales que los necesitan.</p>
+<p><strong>Informe para compraventa.</strong> En la aplicación, abre Inicio → Más herramientas → Informe de compraventa, selecciona una medición y guarda un PDF tras revisar su contenido. No requiere publicar datos. Las comprobaciones manuales son declaraciones del usuario; el informe no es un certificado oficial ni acredita propiedad, origen o ausencia de averías.</p>
+<p><strong>Evolución del dispositivo.</strong> Activa el seguimiento local desde Historial → Evolución del dispositivo. Compara tendencias de rendimiento y batería por periodos de hasta un año; las mediciones de software o condiciones distintas quedan separadas. No se envían a la comunidad y no estiman la vida útil.</p>
+</details>
+<details class="panel"><summary>Ya tengo la edición piloto</summary><p class="migrate">La edición pública se instala por separado. Conserva el piloto y tus recibos. Actualiza el piloto y traslada los informes desde Ajustes con una copia cifrada.</p></details>
+<details id="metodo" class="panel"><summary>Cómo leer los gráficos</summary>
+<p>Agrupamos por marca y código de modelo. Cada cifra pública requiere cinco perfiles distintos con esa medición. Solo se usa la última prueba de cada perfil por modelo. La mediana se redondea (CPU 10, CPU 4H 25, GPU 5, temperatura 2 °C, autonomía 0,5 h y RAM 0,5 GiB); los tamaños se redondean hacia abajo en múltiplos de cinco.</p>
+<p>Las comparativas comunitarias conservan las pruebas breves compatibles con versiones anteriores. El protocolo sostenido d11-v1 se muestra por separado en la app y no se publica. La CPU mide millones de iteraciones por segundo de una carga específica con uno o cuatro hilos. La GPU usa una escena fija OpenGL ES 2.0. La RAM indica capacidad visible para Android.</p>
+<p>La temperatura es la de la batería. Para proyectar horas de pantalla se divide 50 entre los puntos de batería perdidos en media hora, con una caída de 5 a 15 puntos y el móvil desenchufado. Es una extrapolación de esa sesión.</p>
+<p>No se publican extremos ni desgloses por versión o mes en esta edición para reducir la posibilidad de deducir datos individuales. La temperatura depende del ambiente y la carga; no mide refrigeración en condiciones controladas. Los perfiles no certifican el hardware ni impiden todas las manipulaciones.</p></details>
+<details id="privacidad" class="panel"><summary>Contacto y privacidad</summary><p>Esta edición de respaldo utiliza Render como intermediario HTTPS para consultar y transmitir solicitudes al Worker original de Cloudflare. Render puede tratar datos técnicos de conexión y los contenidos de solicitudes que atraviesan su servidor; no añadimos una base de datos ni un registro de contenidos en el intermediario. Las operaciones de escritura requieren habilitación del administrador y confirmación de uso del intermediario por el usuario, además de los consentimientos originales. Consulta al responsable para conocer las condiciones de tratamiento aplicables antes de enviar datos.</p>
+<p>Los archivos se procesan en esta pestaña. Al abrir la web desde la app, el informe viaja en el fragmento de la dirección, que se retira al leerlo. Puede quedar en el historial del navegador o en la aplicación que abre el enlace.</p>
+<p>El responsable del servicio es <b id="responsable">quien administra esta instalación de TecnoRed</b>. Para solicitar una invitación, comunicar un error o ejercer tus derechos, escribe a <a id="contacto">contacto no disponible en esta copia</a>. No incluyas tu invitación, tus códigos privados ni los recibos en el mensaje.</p>
+<p>La base prevista para publicar las aportaciones es tu consentimiento, que puedes retirar. Los perfiles y huellas son seudónimos, no necesariamente datos anónimos. La prevención de abusos y la operación del servicio requieren datos técnicos mínimos de conexión; la infraestructura es Cloudflare. Puedes solicitar información sobre destinatarios, conservación y garantías al responsable. La participación es voluntaria. Puedes consultar el estado de una aportación y retirarla con tu recibo. Para corregirla, retírala y envía una nueva. Puedes solicitar información, limitación del tratamiento, oposición o portabilidad por el mismo contacto. También puedes dirigirte a la Agencia Española de Protección de Datos.</p>
+<p>Con un código temporal se envían a Cloudflare D1 un localizador y un paquete cifrado. Quien tenga el código puede leer el informe una vez en cinco minutos. La primera recepción reserva el paquete para esa sesión. Al confirmar se borra el contenido cifrado y hasta la caducidad solo se puede consultar el estado de entrega. Una versión anterior puede retirarlo sin confirmación. Si caduca, deja de estar accesible y se purga al crear otro o en la limpieza diaria.</p>
+<p>Para aportar se requiere una autorización de la instalación o navegador y tu consentimiento en cada envío. La autorización se obtiene automáticamente si las altas están abiertas, o mediante una invitación. Se guarda localmente, dura hasta 90 días y se vincula al perfil aleatorio. Puedes olvidarla sin borrar los recibos. La finalidad es calcular estadísticas públicas para comparar móviles. Se guardan marca, modelo y campos confirmados, día UTC, una huella para detectar duplicados y el resumen criptográfico del recibo. La caída de pantalla se transforma en horas proyectadas. Se cuentan la fecha UTC de envío y las 89 siguientes. La limpieza se ejecuta a diario. También se guarda una huella por modelo de un perfil aleatorio de la instalación o navegador, con consentimiento. Los informes antiguos sin perfil se conservan pero no entran en las estadísticas públicas. Las agregaciones se congelan una vez al día: retirar una aportación elimina el informe inmediatamente y su contribución desaparece en la siguiente publicación diaria. Las cifras no son un recuento de móviles físicos.</p>
+<p>El laboratorio de hardware utiliza permisos opcionales de cámara y micrófono al iniciar cada comprobación. Solo muestra una vista previa o un nivel de señal temporal; no guarda ni envía imágenes o sonido. NFC detecta presencia de una etiqueta sin leer su contenido, y la red se consulta mediante el estado local de Android. Se guardan únicamente los estados confirmados de las comprobaciones, que puedes borrar en el laboratorio. No se incluyen en informes comunitarios ni copias cifradas.</p>
+<p>Cloudflare procesa la conexión de red. Para limitar abusos se guarda una huella por intervalos de diez minutos que se limpia a diario. TecnoRed no solicita contactos, ubicación, IMEI ni archivos personales. El navegador recuerda el tema y el movimiento, y solo al aportar guarda un perfil aleatorio local y su autorización. Puedes retirarlo borrando los datos del sitio (no borra aportaciones anteriores). Los recibos de la web se guardan en la sesión de la pestaña para recuperarlos después de una recarga. Puedes borrarlos con Olvidar recibos. Descarga una copia si quieres eliminar tu aportación más adelante.</p>
+<p>El buzón de mensajes es opcional: se guarda el motivo, texto, alias y correo si los facilitas, fecha y estado de gestión en la base D1, hasta su limpieza diaria tras 90 días. La base prevista es el consentimiento para gestionar tu comunicación y responder si lo solicitas. El administrador puede archivar o borrar mensajes. La limitación de abusos utiliza una huella temporal de conexión; no se guarda la IP en el mensaje. Para retirar el consentimiento o solicitar acceso o borrado, contacta con el responsable indicado arriba. No incluyas datos de terceros ni información sensible. Los enlaces de difusión solo se abren al pulsarlos y pueden estar sujetos a las políticas del servicio elegido.</p><a class="inline" href="#borrar">Gestionar mi recibo →</a></details>
+</section></main>
+<footer><div class="wrap"><span>TecnoRed · Comunidad gratuita · Web 29 (respaldo)</span><a href="#guia">Guía de inicio</a><a href="#metodo">Metodología</a><a href="#privacidad">Privacidad</a><a href="#borrar">Mis recibos</a><a href="#difusion">Compartir</a><a href="#mensajes">Enviar mensaje</a></div></footer>
+</body></html>
