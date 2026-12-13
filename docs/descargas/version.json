@@ -1,0 +1,13 @@
+{
+  "package": "es.tecnored.publica",
+  "version": "0.25",
+  "code": 25,
+  "size": 287298,
+  "sha256": "08caf6ade87a92a8a1015ef6c604e8e29bd279663994845c1652d2a1db017821",
+  "certificate": "7d1ecc151ac7a0a9812e44cbfa369194bd36b11a7267208245d6a71868d61c3d",
+  "debug": false,
+  "contact": {
+    "name": "Alexander",
+    "email": "pastranaalex@gmail.com"
+  }
+}
